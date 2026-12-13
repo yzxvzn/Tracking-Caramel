@@ -1,0 +1,16 @@
+{
+  "name": "caramel-tracker",
+  "version": "1.0.0",
+  "description": "24/7 Uptime, Telemetry, and Downtime Alert Monitor for Caramel Project Infrastructure",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.27.0",
+    "dotenv": "^16.4.5"
+  }
+}
