@@ -216,7 +216,6 @@ async function updateStatusBoard(report) {
     const payload = buildV2Card({
       title: '◈ CARAMEL INFRASTRUCTURE STATUS',
       subtitle: `${overall} · Last checked <t:${nowTs}:R>`,
-      thumbnailUrl: client.user?.displayAvatarURL({ size: 256 }) || null,
       lines: [
         `${caramelIcon} **Caramel Bot:** ${report.caramel.online ? `Online (\`${report.caramel.presenceStatus}\`)` : 'Offline'}`,
         `${webIcon} **Website & Tunnel:** ${report.website.online ? `Live (\`${report.website.latencyMs}ms\`)` : `Offline (${report.website.reason})`}`,
@@ -365,7 +364,6 @@ client.on(Events.InteractionCreate, async interaction => {
     const memMb = (process.memoryUsage().rss / 1024 / 1024).toFixed(1);
     const payload = buildV2Card({
       title: '◉ TRACKER TELEMETRY',
-      thumbnailUrl: client.user?.displayAvatarURL({ size: 256 }) || null,
       lines: [
         `▸ **WebSocket:** \`${wsPing}ms\``,
         `▸ **Website API:** ${web.online ? `\`${web.latencyMs}ms\`` : `Offline (${web.reason})`}`,
@@ -391,7 +389,6 @@ client.on(Events.InteractionCreate, async interaction => {
     const payload = buildV2Card({
       title: '◈ CARAMEL INFRASTRUCTURE STATUS',
       subtitle: `${overall} · Checked <t:${Math.floor(report.checkedAt / 1000)}:R>`,
-      thumbnailUrl: client.user?.displayAvatarURL({ size: 256 }) || null,
       lines: [
         `${caramelIcon} **Caramel Bot:** ${report.caramel.online ? `Online (\`${report.caramel.presenceStatus}\`)` : 'Offline'}`,
         `${webIcon} **Website & Tunnel:** ${report.website.online ? `Live (\`${report.website.latencyMs}ms\`)` : `Offline (${report.website.reason})`}`,
