@@ -214,7 +214,7 @@ async function updateStatusBoard(report) {
     const overall = report.caramel.online && report.website.online ? '✓ ALL SYSTEMS OPERATIONAL' : '▲ DEGRADED PERFORMANCE';
 
     const payload = buildV2Card({
-      title: '◈ CARAMEL INFRASTRUCTURE STATUS',
+      title: '◈ CARAMEL STATUS',
       subtitle: `${overall} · Last checked <t:${nowTs}:R>`,
       lines: [
         `${caramelIcon} **Caramel Bot:** ${report.caramel.online ? `Online (\`${report.caramel.presenceStatus}\`)` : 'Offline'}`,
@@ -387,7 +387,7 @@ client.on(Events.InteractionCreate, async interaction => {
     const overall = report.caramel.online && report.website.online ? '✓ ALL SYSTEMS OPERATIONAL' : '▲ DEGRADED PERFORMANCE';
 
     const payload = buildV2Card({
-      title: '◈ CARAMEL INFRASTRUCTURE STATUS',
+      title: '◈ CARAMEL STATUS',
       subtitle: `${overall} · Checked <t:${Math.floor(report.checkedAt / 1000)}:R>`,
       lines: [
         `${caramelIcon} **Caramel Bot:** ${report.caramel.online ? `Online (\`${report.caramel.presenceStatus}\`)` : 'Offline'}`,
